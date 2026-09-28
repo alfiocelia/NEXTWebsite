@@ -1,0 +1,12 @@
+{
+  "buildCommand": "cd blog-site && node build.mjs",
+  "outputDirectory": "blog-site/dist",
+  "installCommand": "",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/blog", "destination": "/", "permanent": true },
+    { "source": "/blog/rss.xml", "destination": "/rss.xml", "permanent": true },
+    { "source": "/blog/:slug", "destination": "/:slug", "permanent": true }
+  ]
+}
