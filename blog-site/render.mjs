@@ -17,6 +17,44 @@ export function prodOpts(env = {}) {
   };
 }
 
+const decodeEnt = (s) => String(s || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16))).replace(/&amp;/g, '&');
+
+// RSS 2.0 → the same raw shape the JSON endpoint uses.
+export function parseRss(xml) {
+  const items = String(xml || '').match(/<item\b[\s\S]*?<\/item>/gi) || [];
+  const tag = (s, name) => {
+    const m = s.match(new RegExp('<' + name.replace(':', '\\:') + '(?:\\s[^>]*)?>([\\s\\S]*?)<\\/' + name.replace(':', '\\:') + '>', 'i'));
+    if (!m) return '';
+    const v = m[1].trim();
+    const cd = v.match(/^<!\[CDATA\[([\s\S]*)\]\]>$/);
+    return cd ? cd[1] : decodeEnt(v);
+  };
+  const attr = (s, name, a) => { const m = s.match(new RegExp('<' + name.replace(':', '\\:') + '\\b[^>]*\\b' + a + '="([^"]+)"', 'i')); return m ? decodeEnt(m[1]) : ''; };
+  return items.map((it) => {
+    const link = tag(it, 'link') || tag(it, 'guid');
+    const body = tag(it, 'content:encoded') || tag(it, 'description');
+    let slug = tag(it, 'slug');
+    if (!slug && link) { try { slug = new URL(link).pathname.split('/').filter(Boolean).pop() || ''; } catch (e) { slug = ''; } }
+    const title = stripHtml(tag(it, 'title'));
+    if (!slug) slug = title.toLowerCase();
+    let author = tag(it, 'dc:creator') || tag(it, 'author');
+    const paren = author.match(/\(([^)]+)\)/); if (paren) author = paren[1];
+    const enc = /type="image/i.test(it.match(/<enclosure\b[^>]*>/i)?.[0] || '') ? attr(it, 'enclosure', 'url') : '';
+    const firstImg = (body.match(/<img\b[^>]*\bsrc="([^"]+)"/i) || [])[1] || '';
+    const hero = enc || attr(it, 'media:content', 'url') || attr(it, 'media:thumbnail', 'url') || '';
+    const desc = tag(it, 'description');
+    return {
+      title, slug, body, author,
+      excerpt: tag(it, 'excerpt') || clip(stripHtml(desc === body ? '' : desc) || stripHtml(body), 220),
+      hero_image: hero || firstImg,
+      published_at: tag(it, 'pubDate') || tag(it, 'dc:date'),
+      meta_description: tag(it, 'meta_description'),
+      og_title: tag(it, 'og_title'),
+      og_image: tag(it, 'og_image'),
+    };
+  });
+}
+
 const RESERVED = new Set(['index', '404', 'rss', 'rss-xml', 'sitemap', 'robots', 'assets', 'feed']);
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');

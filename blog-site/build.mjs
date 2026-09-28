@@ -8,11 +8,12 @@ let raw = [];
 if (!src) {
   console.warn('POSTS_URL is not set. Building with no posts.');
 } else {
-  const headers = { accept: 'application/json' };
+  const headers = { accept: 'application/json, application/rss+xml, application/xml;q=0.9, */*;q=0.8' };
   if (process.env.POSTS_TOKEN) headers.authorization = `Bearer ${process.env.POSTS_TOKEN}`;
   const res = await fetch(src, { headers });
   if (!res.ok) throw new Error(`Fetching posts failed: ${res.status} ${res.statusText}`);
-  raw = await res.json();
+  const text = await res.text();
+  raw = text.trim().startsWith('<') ? R.parseRss(text) : JSON.parse(text);
 }
 
 const origin = src ? new URL(src).origin : '';
