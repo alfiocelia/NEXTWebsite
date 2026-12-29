@@ -1,0 +1,34 @@
+@media (prefers-reduced-motion: no-preference){
+.strip>span,.tape>span{display:inline-block;animation:mq 40s linear infinite;will-change:transform}
+.tape>span{animation-duration:32s;animation-direction:reverse}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{opacity:0;transition:opacity .45s ease,translate .75s cubic-bezier(.2,.9,.2,1.12),scale .6s cubic-bezier(.2,.9,.2,1.2)!important}
+.rv.l{translate:-9vw 0}.rv.r{translate:9vw 0}.rv.up{translate:0 46px}.rv.slap{scale:1.28;translate:0 -22px}
+.rv.in{opacity:1;translate:0 0;scale:1}
+.sticker{animation:wob 4.6s ease-in-out infinite}
+@keyframes wob{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+.cover .mast,.phead .big,.polh h1 strong,.talkp.top .w{animation:slam .75s cubic-bezier(.2,.9,.2,1) backwards}
+.cover .mast2{animation:slam .75s .14s cubic-bezier(.2,.9,.2,1) backwards}
+@keyframes slam{from{scale:1.22;opacity:0}}
+.cover .over,.phead .ttl,.talkp.top .ph,.polh .lead{animation:slide .85s .28s cubic-bezier(.2,.9,.2,1) backwards}
+@keyframes slide{from{translate:-14vw 0;opacity:0}}
+.cover .slabp,.phead .slab{animation:slabin .9s cubic-bezier(.2,.9,.2,1) backwards}
+@keyframes slabin{from{translate:30vw 0}}
+.tapes li,.cover .what,.phead .crumb,.polh .stamp{animation:drop .55s cubic-bezier(.2,.9,.3,1.35) backwards}
+.cover .what{animation-delay:.5s}.phead .crumb{animation-delay:.7s}.polh .stamp{animation-delay:.8s}
+.tapes li:nth-child(1){animation-delay:.65s}.tapes li:nth-child(2){animation-delay:.8s}.tapes li:nth-child(3){animation-delay:.95s}
+@keyframes drop{from{translate:0 -34px;opacity:0;scale:1.25}}
+.half,.half2{animation:br 6.5s ease-in-out infinite}
+@keyframes br{0%,100%{background-size:10px 10px}50%{background-size:13.5px 13.5px}}
+.tp,.tapes a,.viol li,.needs2 label,.podrow i,.pile img{transition:rotate .18s,scale .18s,background .15s,color .15s}
+.tp:hover,.tapes a:hover,.needs2 label:hover{rotate:-2deg;scale:1.06}
+.viol li:hover{scale:1.1;rotate:3deg}
+.crew a,.books2 article,.scrap,.bioph{transition:rotate .28s,scale .28s}
+.crew a:hover,.books2 article:hover,.scrap:hover{rotate:-1.6deg;scale:1.035}
+.pin .h{transform-box:fill-box;transform-origin:center;animation:pp 2.6s ease-out infinite}
+.pin:nth-of-type(3n+1) .h{animation-delay:.9s}.pin:nth-of-type(3n+2) .h{animation-delay:1.7s}
+@keyframes pp{0%{scale:.35;opacity:.55}100%{scale:1.7;opacity:0}}
+.pin.on .h,.pin:hover .h{animation:none}
+.feat h2 span,.article blockquote span{background-size:0% 100%;background-repeat:no-repeat;background-image:linear-gradient(#FDD302,#FDD302);background-color:transparent;transition:background-size .9s .25s cubic-bezier(.3,.8,.2,1)}
+.in.feat h2 span,.feat h2.in span,.article blockquote.in span{background-size:100% 100%}
+}
