@@ -144,7 +144,10 @@ h2.x.md{font-size:clamp(40px,7.4vw,120px)}
 .fam2 img{width:74px;height:74px;object-fit:cover;object-position:center top;filter:grayscale(1) contrast(1.15);flex:none;transform:rotate(-3deg);outline:2px solid currentColor}
 .fam2 li:nth-child(even) img{transform:rotate(2.5deg)}
 .fam2 b{display:block;font-weight:800}
-.plist{margin-top:16px;font-size:14px;line-height:1.6;opacity:.8;max-width:760px}
+.plist{margin-top:16px;font-size:14px;line-height:1.6;max-width:760px}
+.plist summary{cursor:pointer;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;display:inline-block;padding:6px 10px;border:2px solid currentColor}
+.plist summary:hover,.plist[open] summary{background:var(--y);color:#000;border-color:var(--y)}
+.plist p{margin-top:10px;opacity:.8}
 /* thoughts */
 .pods{list-style:none;margin-top:clamp(24px,3vw,44px);border-top:3px solid #fff}
 .pods li{display:grid;grid-template-columns:minmax(0,24vw) minmax(0,1fr);gap:clamp(18px,4vw,64px);align-items:center;padding:clamp(24px,3vw,44px) 0;border-bottom:3px solid #fff}

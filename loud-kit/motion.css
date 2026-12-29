@@ -31,4 +31,7 @@
 .pin.on .h,.pin:hover .h{animation:none}
 .feat h2 span,.article blockquote span{background-size:0% 100%;background-repeat:no-repeat;background-image:linear-gradient(#FDD302,#FDD302);background-color:transparent;transition:background-size .9s .25s cubic-bezier(.3,.8,.2,1)}
 .in.feat h2 span,.feat h2.in span,.article blockquote.in span{background-size:100% 100%}
+.feat h2 span{background-position:0 50%;background-size:0% .84em}
+.in.feat h2 span,.feat h2.in span{background-size:100% .84em}
+.feat h2{line-height:1}
 }
