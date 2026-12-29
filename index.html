@@ -162,6 +162,13 @@ a{color:inherit}
 .cities button:hover,.cities button.on,.cities button:focus-visible{background:#FDD302!important;color:#000!important;outline:0!important}
 @media(max-width:760px){.mapw{overflow-x:auto;-webkit-overflow-scrolling:touch}#map{width:230vw;max-width:none}}
 /* nine */
+.seen{background:#000;color:#fff;padding:clamp(18px,2.4vw,30px) clamp(16px,3.2vw,46px);display:flex;flex-wrap:wrap;align-items:center;gap:10px clamp(16px,2.4vw,34px);position:relative;z-index:2}
+.seen .pen{font-family:'Permanent Marker',cursive;font-size:clamp(15px,1.4vw,20px);color:#FDD302;rotate:-3deg;white-space:nowrap}
+.seen ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px clamp(14px,2vw,30px);flex:1;font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(17px,2vw,30px);line-height:1.05}
+.seen li:nth-child(even){-webkit-text-stroke:1.2px #fff;color:transparent}
+.seen a{font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.seen a:hover{color:#FDD302}
+@media(max-width:640px){.seen ul{flex-basis:100%;order:2}.seen a{order:3}}
 .nine{background:#000;color:#fff;padding:clamp(56px,8vw,120px) clamp(16px,3.2vw,46px) 0;overflow:hidden;position:relative}
 .nine .k{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3vw,44px);line-height:1}
 .nine p.run{margin-top:18px;font-family:var(--slab);text-transform:uppercase;font-size:clamp(30px,6.1vw,100px);line-height:.98}
@@ -190,7 +197,7 @@ a{color:inherit}
 .foot a{text-decoration:none}
 </style>
 <link rel="stylesheet" href="loud-kit/motion.css">
-<script>try{if(localStorage.getItem("negStill")==="1")document.documentElement.classList.add("still")}catch(e){}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.nextexperience.group/#org", "name": "Next Experience Group", "alternateName": "NEG", "url": "https://www.nextexperience.group/", "logo": "https://www.nextexperience.group/loud-kit/logos/neg-black.png", "slogan": "In defiance of ordinary.", "description": "Hospitality advisory firm. We create, fix and scale hotels, restaurants and beverage brands.", "telephone": "+1-606-214-1898", "email": "hello@nextexperience.group", "sameAs": ["https://www.instagram.com/nextexperience.group", "https://www.linkedin.com/company/nextexperiencegroup/", "https://www.youtube.com/@NextExperienceGroup"], "founder": {"@id": "https://www.nextexperience.group/team-alfio-celia#person"}}, {"@type": "WebSite", "@id": "https://www.nextexperience.group/#site", "url": "https://www.nextexperience.group/", "name": "Next Experience Group", "publisher": {"@id": "https://www.nextexperience.group/#org"}}]}</script><script>try{if(localStorage.getItem("negStill")==="1")document.documentElement.classList.add("still")}catch(e){}</script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <div class="grain" aria-hidden="true"></div>
 <header class="bar">
@@ -225,6 +232,7 @@ a{color:inherit}
   <div class="code" aria-hidden="true"><i></i>NEXTEXPERIENCE.GROUP</div>
 </section>
 
+<section class="seen" aria-label="As seen in"><p class="pen">as seen in</p><ul><li>FSR Magazine</li><li>Hotel Management</li><li>Hotels Mag</li><li>The Enterprise Globe</li><li>Restaurant Rockstars</li></ul><a href="/thoughts#press">Read the press</a></section>
 <section class="toc" aria-label="In this issue">
   <p class="k pen">in this issue:</p>
   <ol>
