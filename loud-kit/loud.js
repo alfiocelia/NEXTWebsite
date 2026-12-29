@@ -1,6 +1,6 @@
 (function(){
 var m=document.getElementById('mnav'),b=document.getElementById('mopen');
-if(m&&b){var set=function(o){m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');document.documentElement.style.overflow=o?'hidden':''};
+if(m&&b){var set=function(o){m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');document.documentElement.style.overflow=o?'hidden':'';try{(o?document.getElementById('mclose'):b).focus()}catch(e){}};
  b.addEventListener('click',function(){set(true)});document.getElementById('mclose').addEventListener('click',function(){set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})}
 var needs=document.getElementById('needs');
 if(needs){var boxes=needs.querySelectorAll('input'),pick=document.getElementById('pick'),verts=document.getElementById('verts');

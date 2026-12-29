@@ -190,8 +190,8 @@ a{color:inherit}
 .foot a{text-decoration:none}
 </style>
 <link rel="stylesheet" href="loud-kit/motion.css">
-</head>
-<body>
+<script>try{if(localStorage.getItem("negStill")==="1")document.documentElement.classList.add("still")}catch(e){}</script></head>
+<body><a class="skip" href="#main">Skip to content</a>
 <div class="grain" aria-hidden="true"></div>
 <header class="bar">
   <a class="wm" href="/" aria-label="Next Experience Group, home"><img class="w" src="loud-kit/logos/neg-white.png" alt="Next Experience Group"><img class="m" src="loud-kit/logos/ne-white.png" alt="Next Experience Group"></a>
@@ -205,7 +205,7 @@ a{color:inherit}
   <div class="top"><img src="loud-kit/logos/ne-black.png" alt="Next Experience Group" style="height:30px;width:auto;display:block"><button class="menubtn" type="button" id="mclose">Close</button></div>
   <ul><li><a href="/what-we-offer">What we offer</a></li><li><a href="/the-team">The team</a></li><li><a href="/bynext">byNEXT</a></li><li><a href="/next-beverage-collective">Next Beverage Collective</a></li><li><a href="/thoughts">Thoughts</a></li><li><a href="/policy">Policy No. 001</a></li><li><a href="/contact">Let's talk</a></li></ul>
 </nav>
-<main>
+<main id="main" tabindex="-1">
 <section class="cover" aria-label="Cover">
   <div class="half dots" aria-hidden="true"></div>
   <div class="slabp" aria-hidden="true"></div>
@@ -258,7 +258,7 @@ a{color:inherit}
   <p class="k">Nine disciplines, one practice</p>
   <p class="run"><a href="/what-we-offer">CONCEPT + BRAND</a> <i>/</i> <a href="/what-we-offer">INTERIOR + SPACE DESIGN</a> <i>/</i> <a href="/what-we-offer">FOOD + BEVERAGE DEVELOPMENT</a> <i>/</i> <a href="/what-we-offer">OPERATIONS + PERFORMANCE</a> <i>/</i> <a href="/what-we-offer">LEADERSHIP + TEAM</a> <i>/</i> <a href="/what-we-offer">PURPOSE + SUSTAINABILITY</a> <i>/</i> <a href="/what-we-offer">MARKETING, DIGITAL + STORYTELLING</a> <i>/</i> <a href="/what-we-offer">GROWTH, EXPANSION + SCALE</a> <i>/</i> <a href="/what-we-offer">FINANCIAL + TECHNOLOGY</a></p>
   <a class="more" href="/what-we-offer">See what each one covers</a>
-  <div class="tick" aria-label="Brands we have built alongside: Marriott, Hilton, Hyatt, Westin, Sheraton, JW Marriott, Le Méridien, Renaissance, Autograph Collection, Curio, Tapestry, Tribute Portfolio, Canopy, DoubleTree, AC Hotels, Aloft, Alamo Drafthouse, Starbucks, McDonald&#x27;s, Crescent, Food Hall Co."><div aria-hidden="true"><span>Marriott</span><span>Hilton</span><span>Hyatt</span><span>Westin</span><span>Sheraton</span><span>JW Marriott</span><span>Le Méridien</span><span>Renaissance</span><span>Autograph Collection</span><span>Curio</span><span>Tapestry</span><span>Tribute Portfolio</span><span>Canopy</span><span>DoubleTree</span><span>AC Hotels</span><span>Aloft</span><span>Alamo Drafthouse</span><span>Starbucks</span><span>McDonald&#x27;s</span><span>Crescent</span><span>Food Hall Co.</span><span>Marriott</span><span>Hilton</span><span>Hyatt</span><span>Westin</span><span>Sheraton</span><span>JW Marriott</span><span>Le Méridien</span><span>Renaissance</span><span>Autograph Collection</span><span>Curio</span><span>Tapestry</span><span>Tribute Portfolio</span><span>Canopy</span><span>DoubleTree</span><span>AC Hotels</span><span>Aloft</span><span>Alamo Drafthouse</span><span>Starbucks</span><span>McDonald&#x27;s</span><span>Crescent</span><span>Food Hall Co.</span></div></div>
+  <div class="tick" role="group" aria-label="Brands we have built alongside: Marriott, Hilton, Hyatt, Westin, Sheraton, JW Marriott, Le Méridien, Renaissance, Autograph Collection, Curio, Tapestry, Tribute Portfolio, Canopy, DoubleTree, AC Hotels, Aloft, Alamo Drafthouse, Starbucks, McDonald&#x27;s, Crescent, Food Hall Co."><div aria-hidden="true"><span>Marriott</span><span>Hilton</span><span>Hyatt</span><span>Westin</span><span>Sheraton</span><span>JW Marriott</span><span>Le Méridien</span><span>Renaissance</span><span>Autograph Collection</span><span>Curio</span><span>Tapestry</span><span>Tribute Portfolio</span><span>Canopy</span><span>DoubleTree</span><span>AC Hotels</span><span>Aloft</span><span>Alamo Drafthouse</span><span>Starbucks</span><span>McDonald&#x27;s</span><span>Crescent</span><span>Food Hall Co.</span><span>Marriott</span><span>Hilton</span><span>Hyatt</span><span>Westin</span><span>Sheraton</span><span>JW Marriott</span><span>Le Méridien</span><span>Renaissance</span><span>Autograph Collection</span><span>Curio</span><span>Tapestry</span><span>Tribute Portfolio</span><span>Canopy</span><span>DoubleTree</span><span>AC Hotels</span><span>Aloft</span><span>Alamo Drafthouse</span><span>Starbucks</span><span>McDonald&#x27;s</span><span>Crescent</span><span>Food Hall Co.</span></div></div>
 </section>
 
 <section class="talkp">
@@ -268,8 +268,8 @@ a{color:inherit}
   <div class="row"><p>Tell us where you are. We'll tell you where we can take you.</p><a class="b" href="/contact">Let's talk</a></div>
 </section>
 </main>
-<footer class="foot"><img src="loud-kit/logos/ne-white.png" alt="" style="height:44px;width:auto;display:block;margin-right:auto"><span>© 2026 Next Experience Group LLC. In defiance of ordinary.</span><span><a href="/privacy-policy">Privacy</a> &nbsp; <a href="/terms">Terms</a></span></footer>
-<script>(function(){var m=document.getElementById('mnav'),b=document.getElementById('mopen');function set(o){m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');document.documentElement.style.overflow=o?'hidden':''}
+<footer class="foot"><img src="loud-kit/logos/ne-white.png" alt="" style="height:44px;width:auto;display:block;margin-right:auto"><span>© 2026 Next Experience Group LLC. In defiance of ordinary.</span><span><a href="/privacy-policy">Privacy</a> &nbsp; <a href="/terms">Terms</a></span><button class="motionbtn" type="button" id="motionbtn" aria-pressed="false">Pause motion</button></footer>
+<script>(function(){var m=document.getElementById('mnav'),b=document.getElementById('mopen');function set(o){m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');document.documentElement.style.overflow=o?'hidden':'';try{(o?document.getElementById('mclose'):b).focus()}catch(e){}}
 b.addEventListener('click',function(){set(true)});document.getElementById('mclose').addEventListener('click',function(){set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 var mp=document.getElementById('map');
 if(mp){var pins=mp.querySelectorAll('.pin'),btns=document.querySelectorAll('#cities button'),lab=document.getElementById('lab'),lr=document.getElementById('labr'),lt=document.getElementById('labt');
