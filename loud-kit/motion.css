@@ -48,3 +48,8 @@ main:focus{outline:0}
 html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
 html.still .rv{opacity:1!important;transform:none!important;translate:none!important;scale:none!important;clip-path:none!important}
 html.still .sigink{clip-path:none!important}
+.soc{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:16px;flex-basis:100%}
+.soc a{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:15px;letter-spacing:.04em;line-height:1;color:#000;background:#fff;padding:7px 10px 6px;text-decoration:none}
+.soc a:nth-child(2){rotate:-1.5deg}.soc a:nth-child(3){rotate:1deg}
+.soc a:hover{background:#FDD302}
+.foot .motionbtn{flex-basis:auto}
